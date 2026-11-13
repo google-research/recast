@@ -1,0 +1,256 @@
+diff --git a/verl/trainer/main_ppo_sync.py b/verl/trainer/main_ppo_sync.py
+index 0c0a745..d184f83 100644
+--- a/verl/trainer/main_ppo_sync.py
++++ b/verl/trainer/main_ppo_sync.py
+@@ -115,6 +115,16 @@ def apply_greedy_sampling_params(params: dict[str, Any]) -> None:
+ logger = logging.getLogger(__name__)
+ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "INFO"))
+
++def _collect_reward_extra_infos(extra_fields):
++    """Return aligned scalar diagnostics emitted by custom agent loops."""
++    infos = []
++    keys = set()
++    for extra_field in extra_fields:
++        info = extra_field.get("reward_extra_info", {}) if isinstance(extra_field, dict) else {}
++        info = info if isinstance(info, dict) else {}
++        infos.append(info)
++        keys.update(info)
++    return {key: [info.get(key) for info in infos] for key in sorted(keys)}
+
+ # ======================================= USER SECTION BEGIN =======================================
+
+@@ -1098,7 +1108,7 @@ class PPOTrainer:
+     def _log_rollout_data(self, batch: KVBatchMeta, timing_raw: dict, rollout_data_dir: str):
+         """Fetch rollout data from TransferQueue and dump sorted by uid."""
+         with marked_timer("dump_rollout_generations", timing_raw, color="green"):
+-            fields = ["uid", "prompts", "responses", "rm_scores", "reward_model"]
++            fields = ["uid", "prompts", "responses", "rm_scores", "reward_model", "extra_fields"]
+             data = tq.kv_batch_get(keys=batch.keys, partition_id=batch.partition_id, select_fields=fields)
+             data["prompts"] = data["prompts"].to_padded_tensor(padding=self.tokenizer.pad_token_id)
+             data["responses"] = data["responses"].to_padded_tensor(padding=self.tokenizer.pad_token_id)
+@@ -1114,6 +1124,7 @@ class PPOTrainer:
+             else:
+                 gts = [None] * len(uids)
+
++            extra_fields = data.pop("extra_fields").tolist()
+             # Sort by uid key ({sample}_{rollout}_{output})
+             sort_keys = []
+             for key in batch.keys:
+@@ -1129,7 +1140,9 @@ class PPOTrainer:
+             gts = [gts[i] for i in sorted_indices]
+             scores = [scores[i] for i in sorted_indices]
+
+-            reward_extra_infos_dict = {"uid": [batch.keys[i] for i in sorted_indices]}
++            sorted_extra_fields = [extra_fields[i] for i in sorted_indices]
++            reward_extra_infos_dict = _collect_reward_extra_infos(sorted_extra_fields)
++            reward_extra_infos_dict["uid"] = [batch.keys[i] for i in sorted_indices]
+
+             self._dump_generations(
+                 inputs=inputs,
+@@ -1541,6 +1554,11 @@ class PPOTrainer:
+
+         # Only fetch speculative decoding stats when rollout writes them.
+         spec_drafts = spec_accepts = spec_verifies = None
++        extra_fields_data = tq.kv_batch_get(
++            keys=batch.keys, partition_id=batch.partition_id, select_fields=["extra_fields"]
++        )
++        extra_fields = extra_fields_data["extra_fields"].tolist()
++
+         mtp_config = getattr(self.config.actor_rollout_ref.model, "mtp", None)
+         if mtp_config is not None and mtp_config.enable and mtp_config.enable_rollout:
+             spec_data = tq.kv_batch_get(
+@@ -1581,6 +1599,20 @@ class PPOTrainer:
+                 "training/num_turns/min": num_turns.min(),
+             }
+         )
++        # These scalar agent-loop diagnostics are observability only; they do
++        # not participate in reward or optimization.
++        reward_extra_infos = _collect_reward_extra_infos(extra_fields)
++        for key, values in reward_extra_infos.items():
++            selected = [value for value, keep in zip(values, non_padding_mask, strict=True) if keep]
++            numeric = [
++                float(value)
++                for value in selected
++                if isinstance(value, (int, float, np.integer, np.floating))
++                and np.isfinite(value)
++            ]
++            if numeric:
++                metrics[f"trajectory/{key}/mean"] = float(np.mean(numeric))
++
+
+         # 4. per-request speculative-decoding aggregation (same metrics async PPO logs;
+         # see compute_spec_decode_metrics in verl/trainer/ppo/ray_trainer.py).
+diff --git a/verl/trainer/ppo/ray_trainer.py b/verl/trainer/ppo/ray_trainer.py
+index d1eaa7b..4edde67 100644
+--- a/verl/trainer/ppo/ray_trainer.py
++++ b/verl/trainer/ppo/ray_trainer.py
+@@ -1260,28 +1260,33 @@ class RayPPOTrainer:
+         # step 2: convert from padding to nopadding
+         batch_td = left_right_2_no_padding(batch_td)
+         # step 3: add meta info
+-        calculate_sum_pi_squared = self.config.actor_rollout_ref.actor.get("calculate_sum_pi_squared", False)
++        actor_config = self.config.actor_rollout_ref.actor
++        calculate_entropy = actor_config.calculate_entropy or actor_config.entropy_coeff != 0.0
++        calculate_sum_pi_squared = actor_config.get("calculate_sum_pi_squared", False)
+         tu.assign_non_tensor(
+             batch_td,
+-            calculate_entropy=True,
++            calculate_entropy=calculate_entropy,
+             calculate_sum_pi_squared=calculate_sum_pi_squared,
+             compute_loss=False,
+         )
+         output = self.actor_rollout_wg.compute_log_prob(batch_td)
+         # gather output
+-        entropy = tu.get(output, "entropy")
++        entropy = tu.get(output, "entropy") if calculate_entropy else None
+         log_probs = tu.get(output, "log_probs")
+         routed_experts = tu.get(output, "routed_experts")
+         sum_pi_squared = tu.get(output, "sum_pi_squared") if calculate_sum_pi_squared else None
+
+         old_log_prob_mfu = tu.get(output, "metrics")["mfu"]
+         # step 4. No padding to padding
+-        entropy = no_padding_2_padding(entropy, batch_td)
++        if entropy is not None:
++            entropy = no_padding_2_padding(entropy, batch_td)
+         log_probs = no_padding_2_padding(log_probs, batch_td)
+         if sum_pi_squared is not None:
+             sum_pi_squared = no_padding_2_padding(sum_pi_squared, batch_td)
+         # step 5: rebuild a tensordict and convert to dataproto
+-        result = {"old_log_probs": log_probs.float(), "entropys": entropy.float()}
++        result = {"old_log_probs": log_probs.float()}
++        if entropy is not None:
++            result["entropys"] = entropy.float()
+         if routed_experts is not None:
+             result["routed_experts"] = routed_experts
+         if sum_pi_squared is not None:
+@@ -1541,21 +1546,19 @@ class RayPPOTrainer:
+                     else:  # Recompute old_log_probs
+                         with marked_timer("old_log_prob", timing_raw, color="blue"):
+                             old_log_prob, old_log_prob_mfu = self._compute_old_log_prob(batch)
+-                            entropys = old_log_prob.batch["entropys"]
+-                            response_masks = batch.batch["response_mask"]
+-                            actor_config = self.config.actor_rollout_ref.actor
+-                            entropy_agg = agg_loss(
+-                                loss_mat=entropys,
+-                                loss_mask=response_masks,
+-                                loss_agg_mode=actor_config.loss_agg_mode,
+-                                loss_scale_factor=actor_config.loss_scale_factor,
+-                            )
+-                            old_log_prob_metrics = {
+-                                "actor/entropy": entropy_agg.detach().item(),
+-                                "perf/mfu/actor_infer": old_log_prob_mfu,
+-                            }
++                            old_log_prob_metrics = {"perf/mfu/actor_infer": old_log_prob_mfu}
++                            if "entropys" in old_log_prob.batch:
++                                entropys = old_log_prob.batch.pop("entropys")
++                                response_masks = batch.batch["response_mask"]
++                                actor_config = self.config.actor_rollout_ref.actor
++                                entropy_agg = agg_loss(
++                                    loss_mat=entropys,
++                                    loss_mask=response_masks,
++                                    loss_agg_mode=actor_config.loss_agg_mode,
++                                    loss_scale_factor=actor_config.loss_scale_factor,
++                                )
++                                old_log_prob_metrics["actor/entropy"] = entropy_agg.detach().item()
+                             metrics.update(old_log_prob_metrics)
+-                            old_log_prob.batch.pop("entropys")
+                             if "routed_experts" in batch.batch and "routed_experts" in old_log_prob.batch:
+                                 raise ValueError(
+                                     "Detected conflicting router replay configuration: "
+@@ -1718,6 +1721,17 @@ class RayPPOTrainer:
+                 )
+                 # collect metrics
+                 metrics.update(compute_data_metrics(batch=batch, use_critic=self.use_critic))
++                # Scalar agent-loop diagnostics are observability only; they do
++                # not participate in reward or optimization.
++                for key, values in reward_extra_infos_dict.items():
++                    numeric = [
++                        float(value)
++                        for value in values
++                        if isinstance(value, (int, float, np.integer, np.floating))
++                        and np.isfinite(value)
++                    ]
++                    if numeric:
++                        metrics[f"trajectory/{key}/mean"] = float(np.mean(numeric))
+                 # GDPO per-component reward metrics
+                 gdpo_reward_keys = self.config.algorithm.get("gdpo_reward_keys", None)
+                 if gdpo_reward_keys and self.config.algorithm.adv_estimator in ("gdpo", AdvantageEstimator.GDPO):
+diff --git a/verl/utils/attention_utils.py b/verl/utils/attention_utils.py
+index ae66e53..6d8adef 100644
+--- a/verl/utils/attention_utils.py
++++ b/verl/utils/attention_utils.py
+@@ -14,6 +14,8 @@
+
+ from typing import Callable
+
++import torch
++
+ _index_first_axis, _pad_input, _rearrange, _unpad_input = None, None, None, None
+
+
+@@ -24,10 +26,38 @@ def _get_attention_functions() -> tuple[Callable, Callable, Callable, Callable]:
+
+     global _index_first_axis, _pad_input, _rearrange, _unpad_input
+
++    if _index_first_axis is not None:
++        return _index_first_axis, _pad_input, _rearrange, _unpad_input
++
+     if is_torch_npu_available(check_device=False):
+         from verl.utils.npu_flash_attn_utils import index_first_axis, pad_input, rearrange, unpad_input
+     else:
+-        from flash_attn.bert_padding import index_first_axis, pad_input, rearrange, unpad_input
++        try:
++            from flash_attn.bert_padding import index_first_axis, pad_input, rearrange, unpad_input
++        except ModuleNotFoundError:
++            # Padding does not require fused attention kernels. Keep SDPA-only
++            # installations usable with equivalent pure PyTorch data movement.
++            from einops import rearrange
++
++            def index_first_axis(input_tensor, indices):
++                return input_tensor[indices]
++
++            def unpad_input(hidden_states, attention_mask):
++                batch_size, sequence_length = attention_mask.shape
++                flat_mask = attention_mask.reshape(-1).bool()
++                indices = torch.nonzero(flat_mask, as_tuple=False).flatten()
++                flattened = hidden_states.reshape(batch_size * sequence_length, *hidden_states.shape[2:])
++                unpadded = flattened[indices]
++                sequence_lengths = attention_mask.sum(dim=-1, dtype=torch.int32)
++                cumulative_lengths = torch.nn.functional.pad(sequence_lengths.cumsum(dim=0), (1, 0))
++                max_length = int(sequence_lengths.max().item())
++                return unpadded, indices, cumulative_lengths, max_length
++
++            def pad_input(hidden_states, indices, batch_size, sequence_length):
++                output_shape = (batch_size * sequence_length, *hidden_states.shape[1:])
++                output = hidden_states.new_zeros(output_shape)
++                output[indices] = hidden_states
++                return output.reshape(batch_size, sequence_length, *hidden_states.shape[1:])
+
+     _index_first_axis, _pad_input, _rearrange, _unpad_input = index_first_axis, pad_input, rearrange, unpad_input
+
+diff --git a/verl/workers/engine_workers.py b/verl/workers/engine_workers.py
+index bf379b4..a2f868b 100644
+--- a/verl/workers/engine_workers.py
++++ b/verl/workers/engine_workers.py
+@@ -662,6 +662,10 @@ class ActorRolloutRefWorker(Worker, DistProfilerExtension):
+     def save_checkpoint(self, local_path, hdfs_path=None, global_step=0, max_ckpt_to_keep=None):
+         assert "actor" in self.role, "save_checkpoint only support actor role"
+         self.actor.save_checkpoint(local_path, hdfs_path, global_step, max_ckpt_to_keep)
++        # FSDP checkpoint state-dict construction can leave large temporary CUDA
++        # allocations in PyTorch's cache. Release them before colocated vLLM
++        # remaps its sleeping weights in the subsequent update_weights call.
++        aggressive_empty_cache(force_sync=True)
+
+     @register(dispatch_mode=Dispatch.ONE_TO_ALL, blocking=False)
+     async def update_weights(self, global_steps: int = None, mode: str = "auto"):
+@@ -700,6 +704,10 @@ class ActorRolloutRefWorker(Worker, DistProfilerExtension):
+             return
+
+         set_expandable_segments(False)
++        # Actor updates can leave large, unused blocks in PyTorch's caching
++        # allocator. vLLM's CuMem allocator cannot remap its sleeping weights
++        # while those blocks remain reserved, even though they are unallocated.
++        aggressive_empty_cache(force_sync=True)
+         log_gpu_memory_usage("Before resume weights", logger=logger)
+
+         # 1. resume rollout memory (weights were released during sleep)

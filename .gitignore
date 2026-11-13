@@ -1,0 +1,32 @@
+.env
+.venv/
+.venv-sft/
+.venv-rl/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+*.orig
+*.log
+events.out.tfevents*
+
+# Pinned framework checkouts created by scripts/setup.sh training.
+third_party/
+!third_party/
+third_party/*
+!third_party/ircot/
+!third_party/ircot/**
+third_party/ircot/**/__pycache__/
+third_party/ircot/**/*.py[cod]
+third_party/ircot/*.orig
+
+# Generated/downloaded artifacts.
+/data/
+/outputs/
+/saves/
+/artifacts/
+*.zip

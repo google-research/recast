@@ -1,0 +1,83 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+### model
+model_name_or_path: Qwen/Qwen3.5-9B
+trust_remote_code: true
+template: qwen3_5_nothink
+flash_attn: sdpa
+
+### method
+stage: sft
+do_train: true
+do_eval: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+freeze_language_model: false
+
+### dataset
+dataset_dir: data/prepared/sft/llamafactory
+dataset: compact_direct_full_sixbench_code_only_train
+val_size: 0.10
+cutoff_len: 16384
+mask_history: false
+packing: false
+preprocessing_num_workers: 16
+dataloader_num_workers: 2
+
+### output and tracking
+output_dir: saves/qwen3.5-9b/lora/router-sft
+run_name: mem-router-sft
+report_to: tensorboard
+logging_strategy: steps
+logging_steps: 5
+logging_first_step: true
+plot_loss: true
+overwrite_output_dir: false
+
+### checkpoints and validation
+eval_strategy: steps
+eval_steps: 25
+eval_on_start: true
+per_device_eval_batch_size: 1
+compute_accuracy: true
+save_strategy: steps
+save_steps: 25
+save_total_limit: 3
+save_only_model: false
+load_best_model_at_end: false
+metric_for_best_model: eval_loss
+greater_is_better: false
+
+### optimization
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_steps: 25
+weight_decay: 0.01
+max_grad_norm: 1.0
+bf16: true
+tf32: true
+gradient_checkpointing: true
+seed: 42
+data_seed: 42
+ddp_timeout: 180000000
+resume_from_checkpoint: null
