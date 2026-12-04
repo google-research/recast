@@ -1,0 +1,18 @@
+FROM python:3.11-slim
+
+WORKDIR /work
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libffi-dev \
+    libgomp1 \
+    libpq-dev \
+    libssl-dev \
+    libxml2-dev \
+    libxslt1-dev \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements-synthesis.txt /tmp/requirements-synthesis.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-synthesis.txt
+
+# The framework supplies worker.py and mounts sources at runtime.
+CMD ["python", "worker.py"]
