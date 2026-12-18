@@ -1,0 +1,32 @@
+{
+  "compact_direct_full_sixbench_code_only_train": {
+    "file_name": "compact_direct_full_sixbench_code_only_train.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "system": "system"
+    },
+    "tags": {
+      "role_tag": "from",
+      "content_tag": "value",
+      "user_tag": "human",
+      "assistant_tag": "gpt",
+      "system_tag": "system"
+    }
+  },
+  "compact_direct_full_sixbench_code_only_internal_eval": {
+    "file_name": "compact_direct_full_sixbench_code_only_internal_eval.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "system": "system"
+    },
+    "tags": {
+      "role_tag": "from",
+      "content_tag": "value",
+      "user_tag": "human",
+      "assistant_tag": "gpt",
+      "system_tag": "system"
+    }
+  }
+}

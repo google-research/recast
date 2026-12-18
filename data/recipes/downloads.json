@@ -1,0 +1,922 @@
+[
+  {
+    "path": "databench/data/001_Forbes/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/001_Forbes/sample.parquet",
+    "sha256": "2cbc761c47b9f5e0147381e8ef0add2bfa955053949354cbe1c38a8a4ab63706"
+  },
+  {
+    "path": "databench/data/001_Forbes/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/001_Forbes/qa.parquet",
+    "sha256": "8863e70f63bcf4d5aa10e6dd35a89bafa2a6dedd23af7ae9d51b22615c0e5093"
+  },
+  {
+    "path": "databench/data/002_Titanic/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/002_Titanic/sample.parquet",
+    "sha256": "c5329d18885e4d96902bb96d0182759b34d25408fc44b281561109db1391f9fb"
+  },
+  {
+    "path": "databench/data/002_Titanic/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/002_Titanic/qa.parquet",
+    "sha256": "58b12a60067acddc7e32c3becb7015b264789d6b7345232c6247e20e26959565"
+  },
+  {
+    "path": "databench/data/003_Love/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/003_Love/sample.parquet",
+    "sha256": "bcbde786e3528f82bb42c1f0b692e1456604ec17138377ed06c89d1e6101ebe3"
+  },
+  {
+    "path": "databench/data/003_Love/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/003_Love/qa.parquet",
+    "sha256": "ba383911a6628e3700c3ca9ac2a76bc056ca384871d67feaa62fb28daf4900cb"
+  },
+  {
+    "path": "databench/data/004_Taxi/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/004_Taxi/sample.parquet",
+    "sha256": "17896820c86441bdecb322a604eaa99d8c3f257571a8970f7d0bc2cc9a8f77a3"
+  },
+  {
+    "path": "databench/data/004_Taxi/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/004_Taxi/qa.parquet",
+    "sha256": "1e3a1090c4084352fbb38d169d8e414a0ada1caeacc3b857107bc8fec146f065"
+  },
+  {
+    "path": "databench/data/005_NYC/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/005_NYC/sample.parquet",
+    "sha256": "05e3beb9f637160594f8f00837931bcbe405cde9193f7d4404470ed47aba5dfb"
+  },
+  {
+    "path": "databench/data/005_NYC/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/005_NYC/qa.parquet",
+    "sha256": "c18da87c79edd26d8673ef16e8e0f69e254addb50719bae10965dc262f4834c1"
+  },
+  {
+    "path": "databench/data/007_Fifa/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/007_Fifa/sample.parquet",
+    "sha256": "51c5a5d90d00a111b71a5102ae4eda18358202de07c798930816c5c3f834f3c6"
+  },
+  {
+    "path": "databench/data/007_Fifa/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/007_Fifa/qa.parquet",
+    "sha256": "7c808fe845fc112f40b1494bce035aa2a635adce3b8ebd156e21de81d846bc30"
+  },
+  {
+    "path": "databench/data/008_Tornados/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/008_Tornados/sample.parquet",
+    "sha256": "183cab1099d517d46f89d11a47736bd54e28096bc518ee0feb80fa9d1757c791"
+  },
+  {
+    "path": "databench/data/008_Tornados/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/008_Tornados/qa.parquet",
+    "sha256": "6246ecf646b3c850938fcd54713ddc777a26e0d51254d63bcb7f531cf8fb190c"
+  },
+  {
+    "path": "databench/data/009_Central/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/009_Central/sample.parquet",
+    "sha256": "dcd42adb515dd49fd6d5cbcbde6e98a3326ce280727b1f059c6bd1ff77d46003"
+  },
+  {
+    "path": "databench/data/009_Central/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/009_Central/qa.parquet",
+    "sha256": "a3d2e6888ada20e31788e58dc61cf86e2fbacc8d725e97c4ecd04f9b3fe069ea"
+  },
+  {
+    "path": "databench/data/010_ECommerce/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/010_ECommerce/sample.parquet",
+    "sha256": "5657735434735e9b70d801983afc96f570c61fb11ec7e086d7a03a465115e0f8"
+  },
+  {
+    "path": "databench/data/010_ECommerce/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/010_ECommerce/qa.parquet",
+    "sha256": "44d4431128d6eb1a44a6ae7044a627d6b8593439faf3ca89bf50cf99a5eb9179"
+  },
+  {
+    "path": "databench/data/011_SF/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/011_SF/sample.parquet",
+    "sha256": "9f19447b6c81890f927b7914fefd339d13d50a6b2a791ae4f52650ca67996cb2"
+  },
+  {
+    "path": "databench/data/011_SF/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/011_SF/qa.parquet",
+    "sha256": "7bebb9160d3480373790826d9c27da683101a15b49841e966790413184119fde"
+  },
+  {
+    "path": "databench/data/012_Heart/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/012_Heart/sample.parquet",
+    "sha256": "4f91e703b81e7b32ad97dd147be7498c2964402a65cd3b7366b772c9e213bdd6"
+  },
+  {
+    "path": "databench/data/012_Heart/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/012_Heart/qa.parquet",
+    "sha256": "224664e0614c5dfd428941431c4f08e5fad9fa96e123cbf4adf9608250421a19"
+  },
+  {
+    "path": "databench/data/013_Roller/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/013_Roller/sample.parquet",
+    "sha256": "e4cf73795985003217fcac1357a333125a21fd417fb96928669564068dbe7c44"
+  },
+  {
+    "path": "databench/data/013_Roller/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/013_Roller/qa.parquet",
+    "sha256": "2ede3fc15eaadeb21c6d17d0f8abb29815c40e8e73463d5774a91f19ae4bf055"
+  },
+  {
+    "path": "databench/data/014_Airbnb/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/014_Airbnb/sample.parquet",
+    "sha256": "434c7a6439f1566bb6f7a74b7a65ccae23f1c73189564d35972b11fc17f011d5"
+  },
+  {
+    "path": "databench/data/014_Airbnb/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/014_Airbnb/qa.parquet",
+    "sha256": "c63ba52c78981e873096917b318a013ad870cf30684510897eb05b0d79865514"
+  },
+  {
+    "path": "databench/data/015_Food/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/015_Food/sample.parquet",
+    "sha256": "1a8e9d3e88c5fcf20d992b572c87214181d0b4b7073160c09bb94a8d6c753786"
+  },
+  {
+    "path": "databench/data/015_Food/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/015_Food/qa.parquet",
+    "sha256": "f555e92f0c4829ebba0b9e65b52dc348215235274f38a07593f0abe056e65432"
+  },
+  {
+    "path": "databench/data/016_Holiday/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/016_Holiday/sample.parquet",
+    "sha256": "97d04457f305cce7a458f7d05b78c9b2afa4a65744a02ae2799098e0ffa4d2d0"
+  },
+  {
+    "path": "databench/data/016_Holiday/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/016_Holiday/qa.parquet",
+    "sha256": "2ded977c6ccec163182bec9c0afc44c1e7c82aade0f348eccfd1c0530cab039b"
+  },
+  {
+    "path": "databench/data/017_Hacker/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/017_Hacker/sample.parquet",
+    "sha256": "e834d8521a69f9128c1fa5237b9aeefa39bebd1e2c19a5f3d0982d44fc5e7fff"
+  },
+  {
+    "path": "databench/data/017_Hacker/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/017_Hacker/qa.parquet",
+    "sha256": "24eb63a7dec05a563c2123eac44c99abae39b81c9225cc53fc0abec82ca9cb52"
+  },
+  {
+    "path": "databench/data/018_Staff/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/018_Staff/sample.parquet",
+    "sha256": "8049dd25861ad68386def88975d502f2dfda9a7ff8e328f60b0144d86d7d1088"
+  },
+  {
+    "path": "databench/data/018_Staff/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/018_Staff/qa.parquet",
+    "sha256": "b5f6d0f0ce8f091b428abfac90ebfe1dbb8c1d6728e0ca4f887cad4647a23aeb"
+  },
+  {
+    "path": "databench/data/019_Aircraft/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/019_Aircraft/sample.parquet",
+    "sha256": "31787ce458f8ff99bbefc33dd783003a47fc5d0ae131c5a5ac13a9cc1516595f"
+  },
+  {
+    "path": "databench/data/019_Aircraft/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/019_Aircraft/qa.parquet",
+    "sha256": "28ae8bd108f20dbefce445bab7b43e3489232a7aa59e285ffca3c6126c469453"
+  },
+  {
+    "path": "databench/data/020_Real/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/020_Real/sample.parquet",
+    "sha256": "ee05be224358b9704085d51cf7b58fe190b0006e960c7d50f2dcf94a416ad19f"
+  },
+  {
+    "path": "databench/data/020_Real/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/020_Real/qa.parquet",
+    "sha256": "ff23d3f5869514a3b90c42428279417bfb926a82469495c5417881f0fd60ebeb"
+  },
+  {
+    "path": "databench/data/022_Airbnbs/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/022_Airbnbs/sample.parquet",
+    "sha256": "1795e16c7ff32a46de2ed537ffc2b0cbead68d621b7595505954338ee2ffec91"
+  },
+  {
+    "path": "databench/data/022_Airbnbs/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/022_Airbnbs/qa.parquet",
+    "sha256": "064c8122447e87e6b5d977834139a93b6d9626d83c9462cdda074c95d4c3d30f"
+  },
+  {
+    "path": "databench/data/023_Climate/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/023_Climate/sample.parquet",
+    "sha256": "9dabebaa301a0a34fb1921a45fd6a126cde513a0ffbdfe96f19feed1e06df5b8"
+  },
+  {
+    "path": "databench/data/023_Climate/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/023_Climate/qa.parquet",
+    "sha256": "13a7989af4314201cd1117b158a1dc4f8bd5392d65bfb466d49556646cee1abd"
+  },
+  {
+    "path": "databench/data/024_Salary/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/024_Salary/sample.parquet",
+    "sha256": "3a24a052838517c6a5786978308ebf9bcb1ef2d6f160b6b6888b67e342a7c762"
+  },
+  {
+    "path": "databench/data/024_Salary/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/024_Salary/qa.parquet",
+    "sha256": "76ecd547e45462ae889b154cc5b32e1c99b02499bdf3d3bf607ac03e01f6b38e"
+  },
+  {
+    "path": "databench/data/025_Data/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/025_Data/sample.parquet",
+    "sha256": "c5f6909dda5f8705802d386385b73e1e857c2d72c14e50c9755858a8525b0e1a"
+  },
+  {
+    "path": "databench/data/025_Data/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/025_Data/qa.parquet",
+    "sha256": "e18922bcf339f19d68f401e8500bd154c43c5dd98ac375bc621bfa9eff98923e"
+  },
+  {
+    "path": "databench/data/026_Predicting/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/026_Predicting/sample.parquet",
+    "sha256": "5246e9fef53a554cd1a680dadf77bdd7d40a288e713c4075082c8a43b8c2556f"
+  },
+  {
+    "path": "databench/data/026_Predicting/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/026_Predicting/qa.parquet",
+    "sha256": "ed4c4d718c37e4c479f06f5b49c79f083402d468cb9db9d7849ba9b240e4778d"
+  },
+  {
+    "path": "databench/data/027_Supermarket/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/027_Supermarket/sample.parquet",
+    "sha256": "bd25d01c9354e61eeb010b13b065bb6d6689cae6fc206e0dc22bb9d19c3f5755"
+  },
+  {
+    "path": "databench/data/027_Supermarket/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/027_Supermarket/qa.parquet",
+    "sha256": "7d03d3782a41b48d92d88927c1fc8edbe434dc359f9b0c5b950c96acbb538ef4"
+  },
+  {
+    "path": "databench/data/028_Predict/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/028_Predict/sample.parquet",
+    "sha256": "153dbc26aba2684492a87644a2556d9f2d3d41140d95734e64f7cf7789aa6161"
+  },
+  {
+    "path": "databench/data/028_Predict/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/028_Predict/qa.parquet",
+    "sha256": "583cd1e0db25722b446d816c518ca4a19f81ca3c6d63d4a3637b5442c2a84856"
+  },
+  {
+    "path": "databench/data/029_NYTimes/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/029_NYTimes/sample.parquet",
+    "sha256": "496239d16923fd577ab873a25c7c47cb5c113d5ec2063a998b1ec7bde9e4847e"
+  },
+  {
+    "path": "databench/data/029_NYTimes/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/029_NYTimes/qa.parquet",
+    "sha256": "56eed75088f1dbc1a282e038f0d3a04c8124381931e4c43eb0440d67dc86979d"
+  },
+  {
+    "path": "databench/data/030_Professionals/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/030_Professionals/sample.parquet",
+    "sha256": "2c86b1e63e73a33d464c19e2afd003748e29399d96cfd5a2cf42e42280ba5ca3"
+  },
+  {
+    "path": "databench/data/030_Professionals/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/030_Professionals/qa.parquet",
+    "sha256": "b668b155e0ab38cbe056560871e3bdf116e88d7badc7871f930d5c161f8cc80a"
+  },
+  {
+    "path": "databench/data/031_Trustpilot/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/031_Trustpilot/sample.parquet",
+    "sha256": "d6950e57a9d032d123e6dbe49193ef40f7321d7b03df6d6d1241186d225c1d27"
+  },
+  {
+    "path": "databench/data/031_Trustpilot/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/031_Trustpilot/qa.parquet",
+    "sha256": "260adbc24c6d26d8791f2f1ba176c8c7de348a0cbe980a66601cddb310cca51a"
+  },
+  {
+    "path": "databench/data/032_Delicatessen/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/032_Delicatessen/sample.parquet",
+    "sha256": "52f0513ea186b81ecc4a1dfb4d8f8169f363c80e607871dd8cf02101a08c0abe"
+  },
+  {
+    "path": "databench/data/032_Delicatessen/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/032_Delicatessen/qa.parquet",
+    "sha256": "97de5c6f74fe23307b4ccc9733ab82d3dff0c0d657226dfafddf96554da61232"
+  },
+  {
+    "path": "databench/data/033_Employee/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/033_Employee/sample.parquet",
+    "sha256": "915c27d93b6ed9dc0497996457a767158c0e1898d88dade620bcc14dd5448364"
+  },
+  {
+    "path": "databench/data/033_Employee/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/033_Employee/qa.parquet",
+    "sha256": "be110fd7184d0e9e5609032005f55a6d007ec4dbb1097ad5e29f0c4316616a28"
+  },
+  {
+    "path": "databench/data/034_World/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/034_World/sample.parquet",
+    "sha256": "def70073875cc6897460b611c32066c4484aefb7197e50ddea4eac3fc1007e8d"
+  },
+  {
+    "path": "databench/data/034_World/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/034_World/qa.parquet",
+    "sha256": "56ab32f36e42d2da72115578b4a51db1ebf07bf31376f0cc9ab183f5880073e8"
+  },
+  {
+    "path": "databench/data/035_Billboard/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/035_Billboard/sample.parquet",
+    "sha256": "4bb18a94f4f8d63f7d4b59f1372f63f1e2177ae62daa75df9c59b6e71ca18f34"
+  },
+  {
+    "path": "databench/data/035_Billboard/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/035_Billboard/qa.parquet",
+    "sha256": "9da86e0a3fdb4cf33e7f5699c283c31dcf5d4c898481b8278ca987e4ee44cd50"
+  },
+  {
+    "path": "databench/data/036_US/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/036_US/sample.parquet",
+    "sha256": "17d58b6af20dff2f79e784468982d672874626e7ee9acdbda0c3122babbc092c"
+  },
+  {
+    "path": "databench/data/036_US/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/036_US/qa.parquet",
+    "sha256": "b8e34af0899edb13a5a8f666ce463281ae90cd4e8e73e88a3f63f385ccaf883d"
+  },
+  {
+    "path": "databench/data/037_Ted/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/037_Ted/sample.parquet",
+    "sha256": "6f12b9bc56d51cc46376897fcd42859ab397a86f9eed7efadd404f7e49122bed"
+  },
+  {
+    "path": "databench/data/037_Ted/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/037_Ted/qa.parquet",
+    "sha256": "b575fc4bbdead3d03fcc45e4e6d2789ab5785e4d161d7dea18298196be8c0ef3"
+  },
+  {
+    "path": "databench/data/038_Stroke/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/038_Stroke/sample.parquet",
+    "sha256": "182d41b246146161a8451b7798648d9b85eb8ef492e38c3e8a4f491083f01100"
+  },
+  {
+    "path": "databench/data/038_Stroke/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/038_Stroke/qa.parquet",
+    "sha256": "1da2c24739efdedd6092f323d4f833c56d8861293d1259505d4b3cb92db5e43c"
+  },
+  {
+    "path": "databench/data/039_Happy/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/039_Happy/sample.parquet",
+    "sha256": "98bf3a6f9a8be56ba7a19a95182e29cd46d78fc23c3103c84f2e1a16717e3ff2"
+  },
+  {
+    "path": "databench/data/039_Happy/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/039_Happy/qa.parquet",
+    "sha256": "e261b850e002699bd0c4f22a3c5b111a985de2d7402cfe7c9f165f02f2e4ccf8"
+  },
+  {
+    "path": "databench/data/041_Airline/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/041_Airline/sample.parquet",
+    "sha256": "8dbef4b539d5f1b5f446b895e20647180ac110d69986083eaa2d321e0367145d"
+  },
+  {
+    "path": "databench/data/041_Airline/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/041_Airline/qa.parquet",
+    "sha256": "fba05761de34964c11243cd4c6c5b85ceb28e72e914b522f63a29a2e94ac4409"
+  },
+  {
+    "path": "databench/data/042_Predict/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/042_Predict/sample.parquet",
+    "sha256": "a285bd141e627b94dc0aa20c06de59ecc565576d97efe9de236bfbb4dce02732"
+  },
+  {
+    "path": "databench/data/042_Predict/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/042_Predict/qa.parquet",
+    "sha256": "4898ab6681f5713f692f65c16376c6e9501ed6426a8a7e9c953a52d50b9df55c"
+  },
+  {
+    "path": "databench/data/043_Predict/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/043_Predict/sample.parquet",
+    "sha256": "06297c202c7138630b885b0c401907c3cd3927b75c095416d330bfe175fbda5a"
+  },
+  {
+    "path": "databench/data/043_Predict/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/043_Predict/qa.parquet",
+    "sha256": "2b072518398e32e4638a547d027582954fc3c1d99f268ab3d05760ce8df03c6b"
+  },
+  {
+    "path": "databench/data/044_IMDb/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/044_IMDb/sample.parquet",
+    "sha256": "76657ea3c3b0a449ba094ee269e1dde0e3ed0df04f0c83fc65f352fce2ae3a81"
+  },
+  {
+    "path": "databench/data/044_IMDb/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/044_IMDb/qa.parquet",
+    "sha256": "08cc982d581b62e5d0854cb7cb74eef5ef8dc19079836f6b5e0804316d4da136"
+  },
+  {
+    "path": "databench/data/046_120/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/046_120/sample.parquet",
+    "sha256": "7a8e577933dc317898925637fdc6ac7ac945718017ee9f1a1382e7fb7290cbb2"
+  },
+  {
+    "path": "databench/data/046_120/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/046_120/qa.parquet",
+    "sha256": "12b426b56794a5667bfb056cc4509c146bd785b50e9bf80225cbc7235ae83e0c"
+  },
+  {
+    "path": "databench/data/047_Bank/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/047_Bank/sample.parquet",
+    "sha256": "0199a63d031491f93c3b2b818e0a7d11420a41d0dc4e44cd0350d2f6c1660fec"
+  },
+  {
+    "path": "databench/data/047_Bank/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/047_Bank/qa.parquet",
+    "sha256": "7f64d2f97e1aac454d04cb0d55cae09de5cf66be17c29185db6e181a098e5ce3"
+  },
+  {
+    "path": "databench/data/049_Boris/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/049_Boris/sample.parquet",
+    "sha256": "a9bd0ccd55bef9f88344464015f95f0f587a9a29521baead29dbabff9ec62bf0"
+  },
+  {
+    "path": "databench/data/049_Boris/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/049_Boris/qa.parquet",
+    "sha256": "30bc29b2b5b00153247d2963dba32be068871cc968fb1f6b9307f8df469789cc"
+  },
+  {
+    "path": "databench/data/050_ING/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/050_ING/sample.parquet",
+    "sha256": "a1f2daf6277379708ece9195d541e3c7dcf4c91d80401dda04a0726eb5f501dc"
+  },
+  {
+    "path": "databench/data/050_ING/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/050_ING/qa.parquet",
+    "sha256": "4fc8bf8a1a699b69ee6070327cabddc6c50c1093caa260215d1851d844b59f42"
+  },
+  {
+    "path": "databench/data/051_Pokemon/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/051_Pokemon/sample.parquet",
+    "sha256": "343616676bbd6d3538ef1b1fbc6af4ba9f3d19535c8ae40873cc3b9ecb2b7be8"
+  },
+  {
+    "path": "databench/data/051_Pokemon/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/051_Pokemon/qa.parquet",
+    "sha256": "c840caa522bc8843102ad21d06e2c8ee81e7baeb9868616614bbd720c966e14d"
+  },
+  {
+    "path": "databench/data/052_Professional/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/052_Professional/sample.parquet",
+    "sha256": "a0737bf0d58b3114dc07181fa008e53bc150589310fa4232621cfeb429bf47c2"
+  },
+  {
+    "path": "databench/data/052_Professional/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/052_Professional/qa.parquet",
+    "sha256": "50de81278aca8857c98a2a17fe419d42a4b201102bbfe33025fadd080b1c86a5"
+  },
+  {
+    "path": "databench/data/053_Patents/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/053_Patents/sample.parquet",
+    "sha256": "b6d2d30b87b94bbf3201de3a0dcc5debc0633c2f45bfaca9586df2457d98463e"
+  },
+  {
+    "path": "databench/data/053_Patents/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/053_Patents/qa.parquet",
+    "sha256": "50bbfc2a565365330cbc4d74b30cc8a02e7bf25aa93b8200fbf3f07ba1a6a88d"
+  },
+  {
+    "path": "databench/data/054_Joe/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/054_Joe/sample.parquet",
+    "sha256": "dced63db01f2d68020b0c7f154cbc9d1530a74fc7abcfdfe38dbb7a1f142f77d"
+  },
+  {
+    "path": "databench/data/054_Joe/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/054_Joe/qa.parquet",
+    "sha256": "86432369867590f1586d989582d1b78f3631893fe8a0fa218eda52a30c9eff86"
+  },
+  {
+    "path": "databench/data/055_German/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/055_German/sample.parquet",
+    "sha256": "094ef44f068385b8434693b9456469c31018e62f0c26d943a84bce3bf1ac1396"
+  },
+  {
+    "path": "databench/data/055_German/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/055_German/qa.parquet",
+    "sha256": "f802c4869d0d54608f902d2476c344c55c1c09f499235af4b5b814b583c8632a"
+  },
+  {
+    "path": "databench/data/056_Emoji/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/056_Emoji/sample.parquet",
+    "sha256": "59124d211470d291491b0d82cf382294db21c7b737f83fe5c7fe5b1b48007998"
+  },
+  {
+    "path": "databench/data/056_Emoji/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/056_Emoji/qa.parquet",
+    "sha256": "30a8fa5e3afebc4ca9072c7526c09e4c90001405f3466e07fdb6743b6ea538eb"
+  },
+  {
+    "path": "databench/data/057_Spain/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/057_Spain/sample.parquet",
+    "sha256": "180839a2398eaee90d2fbcb9ce9c2faa4bd3b366f938edbcc4bdd579045fb141"
+  },
+  {
+    "path": "databench/data/057_Spain/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/057_Spain/qa.parquet",
+    "sha256": "ce1c4a9c1da0fda98bcef1bf6bd6ad71d6c1e01270de337c5b239484806497e2"
+  },
+  {
+    "path": "databench/data/058_US/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/058_US/sample.parquet",
+    "sha256": "e78f0c02ae0e5b65649e1c004b4cd0d609902e26c80fb5d36e94ede752ce09b4"
+  },
+  {
+    "path": "databench/data/058_US/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/058_US/qa.parquet",
+    "sha256": "88f14e419a6bcbd20358461360f07af5bf25494995d9a38c22445e8efaa94c48"
+  },
+  {
+    "path": "databench/data/059_Second/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/059_Second/sample.parquet",
+    "sha256": "d04fc7c16dd6d2406aa5815cda36195e08dae06fb0831f789b17f03e9acdafb6"
+  },
+  {
+    "path": "databench/data/059_Second/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/059_Second/qa.parquet",
+    "sha256": "edfb6021c71c3973b24efd3204ec8106cb8b5c4deff0462c3aaad8ae86354875"
+  },
+  {
+    "path": "databench/data/060_Bakery/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/060_Bakery/sample.parquet",
+    "sha256": "0c9ae3aa414306737616f71d3a600e3be7b52b50a8fcef9526c471c4e5a3bac5"
+  },
+  {
+    "path": "databench/data/060_Bakery/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/060_Bakery/qa.parquet",
+    "sha256": "67c9c8c956ed41bfb0ed15d3611411968049f6f663c19e8e4ea3e6812427d330"
+  },
+  {
+    "path": "databench/data/061_Disneyland/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/061_Disneyland/sample.parquet",
+    "sha256": "c478c3b95c165412154bffb7fb61378989322bb574451dfd2d9e9880fb35a9d2"
+  },
+  {
+    "path": "databench/data/061_Disneyland/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/061_Disneyland/qa.parquet",
+    "sha256": "024014edde0d7eb1f29e0db87dee3e4e9daaf159704be8086e8f2802426b4346"
+  },
+  {
+    "path": "databench/data/062_Trump/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/062_Trump/sample.parquet",
+    "sha256": "58c43c763b4b99cf3075adbaf61056155ecc15318cd252ec8b556f187daa1bc9"
+  },
+  {
+    "path": "databench/data/062_Trump/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/062_Trump/qa.parquet",
+    "sha256": "fd69367d88a81ef65ce71ec14522bb9834673c9bd69e1ac447f0bf47746d1b60"
+  },
+  {
+    "path": "databench/data/063_Influencers/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/063_Influencers/sample.parquet",
+    "sha256": "25085dca0c9e8f48d5581002d29055777e592adfeaebca36e4fea8643c84a7f3"
+  },
+  {
+    "path": "databench/data/063_Influencers/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/063_Influencers/qa.parquet",
+    "sha256": "b6a75cfe5cba636b8a1d2d92c483cae8c8a06bc54d15a9817508225b316958c8"
+  },
+  {
+    "path": "databench/data/064_Clustering/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/064_Clustering/sample.parquet",
+    "sha256": "3fa75b87b095eef80390435f8298f0928249b40970d67d5a30ac22713257ec39"
+  },
+  {
+    "path": "databench/data/064_Clustering/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/064_Clustering/qa.parquet",
+    "sha256": "2dc3c5f818477924c110ded6bc104d79a8077d8487f7a879620caa9790ba6d22"
+  },
+  {
+    "path": "databench/data/065_RFM/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/065_RFM/sample.parquet",
+    "sha256": "f09b0f1c67c2287993d2fa4a5e31b46190e93529c373760460cc46bda41d9fef"
+  },
+  {
+    "path": "databench/data/065_RFM/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/065_RFM/qa.parquet",
+    "sha256": "311c98e7e337717d50585d53e61f74506baf7fd12a642b5ed4d48d3506fc517a"
+  },
+  {
+    "path": "databench/data/066_IBM_HR/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/066_IBM_HR/sample.parquet",
+    "sha256": "3f7d97110f041f1aeb26be04703095248376408db76b44a87ce64b3ecbe28579"
+  },
+  {
+    "path": "databench/data/066_IBM_HR/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/066_IBM_HR/qa.parquet",
+    "sha256": "cf1c4a00388159e3741641bbd10a27f3333cdf43efc99326bd57a56adf3fd574"
+  },
+  {
+    "path": "databench/data/067_TripAdvisor/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/067_TripAdvisor/sample.parquet",
+    "sha256": "8dafc6cf9561c6dc2e377a12c3c1bae12ca8814db1976f7b070b27c27a9e8996"
+  },
+  {
+    "path": "databench/data/067_TripAdvisor/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/067_TripAdvisor/qa.parquet",
+    "sha256": "5ff49c6a1bebc1a0166b1854a33ec92c4e0837e834126e546d79cfd7f264468f"
+  },
+  {
+    "path": "databench/data/068_WorldBank_Awards/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/068_WorldBank_Awards/sample.parquet",
+    "sha256": "6fdde7e425304d7bffd6e3d1893e64678dfd39504e0c25e86aaf4e6862075812"
+  },
+  {
+    "path": "databench/data/068_WorldBank_Awards/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/068_WorldBank_Awards/qa.parquet",
+    "sha256": "436e3b299c14cf39412084254761bdeeb34d108c48610a5e5ca4069d5975caaa"
+  },
+  {
+    "path": "databench/data/069_Taxonomy/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/069_Taxonomy/sample.parquet",
+    "sha256": "b3e6303a02789c16464c34258539a3f8b36c0a2dfc5d0c76171712600f3d1b1f"
+  },
+  {
+    "path": "databench/data/069_Taxonomy/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/069_Taxonomy/qa.parquet",
+    "sha256": "485ff35ac5e6396000214ada57858f4fbe45eb7987e4ec8f3a45e7ba67c54466"
+  },
+  {
+    "path": "databench/data/070_OpenFoodFacts/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/070_OpenFoodFacts/sample.parquet",
+    "sha256": "fdc8229f3b3270b0e730e634b2e8143c933ac9bc47484c416846b599266ea085"
+  },
+  {
+    "path": "databench/data/070_OpenFoodFacts/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/070_OpenFoodFacts/qa.parquet",
+    "sha256": "6ea9c4ac2c6d421be638fd6fdef344b1d7728c8e0247667096de269226b73d79"
+  },
+  {
+    "path": "databench/data/071_COL/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/071_COL/sample.parquet",
+    "sha256": "98b445c957e5f066c42441b228a9802cbca8cf47add10da04e9d6d9ae8742adf"
+  },
+  {
+    "path": "databench/data/071_COL/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/071_COL/qa.parquet",
+    "sha256": "620e3bfa773a835752450c76d38d547500b7afed1092e61fc5eef4c6efec49d2"
+  },
+  {
+    "path": "databench/data/072_Admissions/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/072_Admissions/sample.parquet",
+    "sha256": "fee262ec95b884cd111e49bea7d9e904e3f80a8681dd5482df5911de7b644ddd"
+  },
+  {
+    "path": "databench/data/072_Admissions/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/072_Admissions/qa.parquet",
+    "sha256": "2c68748c6d4dd35c7e5d3f6965db3e52a3e4b0f7ed2abe40a49071a349c1ffe2"
+  },
+  {
+    "path": "databench/data/073_Med_Cost/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/073_Med_Cost/sample.parquet",
+    "sha256": "0c6d74156b6106b90ad35300d34b14145ea0be0f9a6ea65f30dde9ee47954493"
+  },
+  {
+    "path": "databench/data/073_Med_Cost/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/073_Med_Cost/qa.parquet",
+    "sha256": "b38dbfbe33507a7c00ef4d34d7ca4a39482be90214c22dc7b9a0f6a2e3d8454c"
+  },
+  {
+    "path": "databench/data/074_Lift/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/074_Lift/sample.parquet",
+    "sha256": "86e81f2ca630e6a36bbeec073e6015337dc77045e2c8347cb30d967fa788c05d"
+  },
+  {
+    "path": "databench/data/074_Lift/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/074_Lift/qa.parquet",
+    "sha256": "6688e7a274b94d389fe77962cbb0a6e08ae4aebc339377d7a94bd2db90c20aad"
+  },
+  {
+    "path": "databench/data/075_Mortality/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/075_Mortality/sample.parquet",
+    "sha256": "a46438bf963019851c4a2f24c4804dd0286d542b4aa6637a75b5a4c4734587b2"
+  },
+  {
+    "path": "databench/data/075_Mortality/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/075_Mortality/qa.parquet",
+    "sha256": "d9c1f3bba0f714f22cc34ec8075af5c5f9ce594019a56442f3e5d51d95d4d579"
+  },
+  {
+    "path": "databench/data/076_NBA/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/076_NBA/sample.parquet",
+    "sha256": "0a82bac7f6f7bed44336da657f99aa2c0665c116bc9b46fb4dac4d9a9b484999"
+  },
+  {
+    "path": "databench/data/076_NBA/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/076_NBA/qa.parquet",
+    "sha256": "cdb8a8f6e2b17f41612c8d8513a8209e9768b425f116214b0c08e2f0e3d0bc4f"
+  },
+  {
+    "path": "databench/data/077_Gestational/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/077_Gestational/sample.parquet",
+    "sha256": "1eea5bb415b793b59f69bd6a6c8a4590088a5c7bbf5d43d80f81ff43efb0a815"
+  },
+  {
+    "path": "databench/data/077_Gestational/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/077_Gestational/qa.parquet",
+    "sha256": "4bcd38b024c41df741b57501f38712b40004cd8187e86d6beb1be136a804e339"
+  },
+  {
+    "path": "databench/data/078_Fires/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/078_Fires/sample.parquet",
+    "sha256": "70c4cecdc36036cec3b5299b4aec791ab36a642afb95afc178d6876b0b1a7348"
+  },
+  {
+    "path": "databench/data/078_Fires/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/078_Fires/qa.parquet",
+    "sha256": "1d194120f89641ecea8f52b23ce046a979d72aeb318b97b63af9442f290efe98"
+  },
+  {
+    "path": "databench/data/079_Coffee/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/079_Coffee/sample.parquet",
+    "sha256": "da3781af4d225ba1351a138065abca78ac190e320024255e8457036ceacca2da"
+  },
+  {
+    "path": "databench/data/079_Coffee/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/079_Coffee/qa.parquet",
+    "sha256": "147e1ddcee40d16f37045b25b8915cacc0f191a88e9ebd60b06c5f84f9c71a52"
+  },
+  {
+    "path": "databench/data/080_Books/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/080_Books/sample.parquet",
+    "sha256": "e9bc48856fb852b6720f407186fa7542713dd6aa434d9caf0f4673679bf286af"
+  },
+  {
+    "path": "databench/data/080_Books/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/080_Books/qa.parquet",
+    "sha256": "976ad92b59e0b36e87faa248ffe3a5c799e5117b1c36c247fa7981c8972e986b"
+  },
+  {
+    "path": "lamp/1/train_questions.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_1/train/train_questions.json",
+    "sha256": "f857e54a0869b3118048e7cdc3563388448abb0e93431d5b7114988172cc2b28"
+  },
+  {
+    "path": "lamp/1/train_outputs.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_1/train/train_outputs.json",
+    "sha256": "3b6215b5a292e57c3186af452af6003c0d50e2db11ac15d0d0b49450234e4517"
+  },
+  {
+    "path": "lamp/2/train_questions.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_2/new/train/train_questions.json",
+    "sha256": "e3c6164abcf9710d23882cb041675168fd83f9fbfea10862f6522f3790788e1d"
+  },
+  {
+    "path": "lamp/2/train_outputs.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_2/new/train/train_outputs.json",
+    "sha256": "61ffde222b7950968c16c4c9e8c57f07644e6d99dc81f590ab5fa0111bbb9368"
+  },
+  {
+    "path": "lamp/3/train_questions.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_3/train/train_questions.json",
+    "sha256": "18c20559b43f9706a1f26354ffdfd4f140a3d69e9fafc7b3445f24195326457e"
+  },
+  {
+    "path": "lamp/3/train_outputs.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_3/train/train_outputs.json",
+    "sha256": "796b102473d30037beca12c3869760deaa28c4045a805fcd2df1c16461b2e4b5"
+  },
+  {
+    "path": "lamp/4/train_questions.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_4/train/train_questions.json",
+    "sha256": "83a71ba4e88fd147c72cfce111c152a1510174049292089c37acf80d4b007a17"
+  },
+  {
+    "path": "lamp/4/train_outputs.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_4/train/train_outputs.json",
+    "sha256": "3662f7e95d1901e27308bec873a2dad47e10cc08901eec43d68780f05dc5cbfc"
+  },
+  {
+    "path": "lamp/5/train_questions.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_5/train/train_questions.json",
+    "sha256": "fb88e5dc0231afc3cb72e0957562b10746f944480dce71cb9ba3b86caf8d1d33"
+  },
+  {
+    "path": "lamp/5/train_outputs.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_5/train/train_outputs.json",
+    "sha256": "656d2ebb7a9a3832f1b5de72920098290800b240d8cf0bf1d810260861b518d8"
+  },
+  {
+    "path": "lamp/7/train_questions.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_7/train/train_questions.json",
+    "sha256": "9184a64fdf987600028d9d183c65bb29825372b9e3a70e0ccae9ac50dbef74d2"
+  },
+  {
+    "path": "lamp/7/train_outputs.json",
+    "url": "https://ciir.cs.umass.edu/downloads/LaMP/LaMP_7/train/train_outputs.json",
+    "sha256": "4a151c9cc797b0f3c7ea72389880430f804bc33ab828af60aab71e293ff42452"
+  },
+  {
+    "path": "databench/data/006_London/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/006_London/sample.parquet",
+    "sha256": "47c1cb24ce013ca74b5e36bb9eef1b616ade094ce6069349bf3b73fdeb050a3a"
+  },
+  {
+    "path": "databench/data/006_London/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/006_London/qa.parquet",
+    "sha256": "6603db13f01ba99eb7b50a6e8417c838b1df0cb92e26e53a233af4a4f0e696ab"
+  },
+  {
+    "path": "databench/data/021_Telco/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/021_Telco/sample.parquet",
+    "sha256": "0f2692c54edd1540afafc0958a1f2658ee7e74992279ba0e5d88d58a73a88524"
+  },
+  {
+    "path": "databench/data/021_Telco/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/021_Telco/qa.parquet",
+    "sha256": "96742061bf1461bc4f4320933f88d424b0fea839cadc2e1dd94e3ebb7b44eca8"
+  },
+  {
+    "path": "databench/data/040_Speed/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/040_Speed/sample.parquet",
+    "sha256": "b78c098b6eb9ea74ebbc81e959db3f0400ddaf7c363fb55448ada374bcc80703"
+  },
+  {
+    "path": "databench/data/040_Speed/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/040_Speed/qa.parquet",
+    "sha256": "95e08597f2ff0fbacdc5b85744241d168e0fe7eaff642dd597519809b286dac5"
+  },
+  {
+    "path": "databench/data/045_Predict/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/045_Predict/sample.parquet",
+    "sha256": "54a2f1ca9aed55c6b3e4948043f61f3a9a21eff58adcd483c4437c11c255db98"
+  },
+  {
+    "path": "databench/data/045_Predict/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/045_Predict/qa.parquet",
+    "sha256": "0cb2bcbfd3a60f38efb124c9ff3d46bc852fd034de02674748a7c262a135f2a2"
+  },
+  {
+    "path": "databench/data/048_Data/sample.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/048_Data/sample.parquet",
+    "sha256": "33dbc52666a8709592bf847f37a92553458f63a6d2bccf561df0f496bcb4db1d"
+  },
+  {
+    "path": "databench/data/048_Data/qa.parquet",
+    "url": "https://huggingface.co/datasets/cardiffnlp/databench/resolve/e75d53add267d2f9cfa32efd65ad77f0807adfad/data/048_Data/qa.parquet",
+    "sha256": "8aaa95ee5f9b1cc0d9cb06d4f0e00ef5e4bbbc271eeacde07f72b74ec3fc5ff5"
+  },
+  {
+    "path": "finqa/dataset/train.json",
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/train.json",
+    "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+  },
+  {
+    "path": "finqa/dataset/dev.json",
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/dev.json",
+    "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+  },
+  {
+    "path": "finqa/dataset/test.json",
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+    "sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+  },
+  {
+    "path": "hitab/data/train_samples.jsonl",
+    "url": "https://raw.githubusercontent.com/microsoft/HiTab/d179602662b490249baf068a76fbe4137029126e/data/train_samples.jsonl",
+    "sha256": "25a3d58025bbf69322b2caa0b28a565e9c2db6aa61a1541d97c5d3f2ecc1d0fd"
+  },
+  {
+    "path": "hitab/data/dev_samples.jsonl",
+    "url": "https://raw.githubusercontent.com/microsoft/HiTab/d179602662b490249baf068a76fbe4137029126e/data/dev_samples.jsonl",
+    "sha256": "567530ce270422d1f1bde767a732f5cb44ef2c717eacdfe43cb3ca6f990c2475"
+  },
+  {
+    "path": "hitab/data/test_samples.jsonl",
+    "url": "https://raw.githubusercontent.com/microsoft/HiTab/d179602662b490249baf068a76fbe4137029126e/data/test_samples.jsonl",
+    "sha256": "cfb8296a23d4481757e1e9f63874085c90bc498386aa0b522c9ef3df65c1f339"
+  },
+  {
+    "path": "hitab/data/tables.zip",
+    "url": "https://raw.githubusercontent.com/microsoft/HiTab/d179602662b490249baf068a76fbe4137029126e/data/tables.zip",
+    "sha256": "c26f72f4a318c2a1a2c177f17d7cbc27db9e0bb4d30f0a7f53c037b0a15770b5"
+  },
+  {
+    "path": "hotpotqa/distractor/train-00000-of-00002.parquet",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/train-00000-of-00002.parquet",
+    "sha256": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68"
+  },
+  {
+    "path": "hotpotqa/distractor/train-00001-of-00002.parquet",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/train-00001-of-00002.parquet",
+    "sha256": "713661628434fbb19fff7392e2e321e4ed107e3c7c7784d0690946e5f722763f"
+  },
+  {
+    "path": "hotpotqa/distractor/validation-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+    "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+  },
+  {
+    "path": "multihiertt/data/train-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/bevaya/MultiHiertt/resolve/ae21d2d80c97fdfbcde43aa4c51bdd90b169522d/data/train-00000-of-00001.parquet",
+    "sha256": "036106f464748f1eb714da2c08997d064419e6dfedbf5e3d79b63b9b38494ddc"
+  },
+  {
+    "path": "multihiertt/data/validation-00000-of-00001.parquet",
+    "url": "https://huggingface.co/datasets/bevaya/MultiHiertt/resolve/ae21d2d80c97fdfbcde43aa4c51bdd90b169522d/data/validation-00000-of-00001.parquet",
+    "sha256": "a1501c42dd4af8320932965f792a98db2b901c0439c750f904dad3ed83abfd1c"
+  }
+]
