@@ -4,3 +4,13 @@ __pycache__/
 saves/
 LlamaFactory/
 verl/
+
+# Benchmark content reconstructed or generated locally.
+/data/cache/
+/data/prepared/
+/data/generated_sft/
+/data/grpo/
+/data/test/
+/data/sources/
+/data/sft/*.jsonl
+/data/.prepare-*/
