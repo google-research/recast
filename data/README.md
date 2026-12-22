@@ -3,8 +3,9 @@
 All six benchmarks use the same workflow: download upstream inputs, reconstruct
 the selected examples, then import locally held SFT conversations or generate
 new ones. The repository contains scripts, source-reference recipes, dataset
-registration, and attribution notices. It does not distribute benchmark
-questions, answers, tables, profiles, passages, or saved SFT conversations.
+registration, and source attribution with links to upstream licenses. It does
+not distribute benchmark questions, answers, tables, profiles, passages, or
+saved SFT conversations.
 
 ## Layout and counts
 
@@ -15,7 +16,6 @@ questions, answers, tables, profiles, passages, or saved SFT conversations.
 - `recipes/sft_*.jsonl`: source references and original-conversation checksums for
   3,368 training slots and 306 evaluation slots.
 - `sft/dataset_info.json`: LLaMA-Factory dataset registration.
-- `licenses/`: source license notices for reference when using the downloaded data.
 
 Preparation writes the same paths expected by the training scripts: 608 GRPO
 training rows, 300 validation rows, 600 test rows, and (after SFT assembly) 3,368
@@ -26,8 +26,8 @@ family. The downloader obtains 80 DataBench sample tables and their QA files:
 GRPO uses verl's Parquet format with the normalized benchmark example in
 `extra_info.trajectory_example`. Test examples use JSONL. SFT conversations use
 LLaMA-Factory's ShareGPT format. Prepared data, download caches, and generated
-conversations are ignored by Git; only the recipes, registration, notices, and
-documentation belong in this contribution.
+conversations are ignored by Git; only the recipes, registration, and
+documentation with upstream source and license links belong in this contribution.
 
 ## Download and prepare inputs
 
@@ -137,11 +137,11 @@ The tests use synthetic records and do not call model endpoints.
 | Benchmark | Content used in RECAST | Original source and license information |
 |---|---|---|
 | DataBench | Tabular question-answering examples and the referenced `sample.parquet` tables | [Official dataset](https://huggingface.co/datasets/cardiffnlp/databench). Its dataset card declares MIT and provides links to the original table sources. |
-| FinQA | Numerical reasoning questions over financial-report text and tables | [Original repository](https://github.com/czyssrs/FinQA). The repository provides an [MIT license notice](https://github.com/czyssrs/FinQA/blob/main/LICENSE), copyright 2021 Zhiyu Chen. A copy is included in [licenses/FinQA-LICENSE.txt](licenses/FinQA-LICENSE.txt). |
-| HiTab | Questions and source records derived from hierarchical tables | [Original repository](https://github.com/microsoft/HiTab). The dataset is distributed under the [Computational Use of Data Agreement, version 1.0](https://github.com/microsoft/HiTab/blob/main/LICENSE). A copy is included in [licenses/HiTab-LICENSE.txt](licenses/HiTab-LICENSE.txt). |
-| HotpotQA | Multi-hop questions and supporting text | [Official dataset website](https://hotpotqa.github.io/). The dataset is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). A copy is included in [licenses/HotpotQA-CC-BY-SA-4.0.txt](licenses/HotpotQA-CC-BY-SA-4.0.txt). |
+| FinQA | Numerical reasoning questions over financial-report text and tables | [Original repository](https://github.com/czyssrs/FinQA). The repository provides an [MIT license notice](https://github.com/czyssrs/FinQA/blob/main/LICENSE), copyright 2021 Zhiyu Chen. |
+| HiTab | Questions and source records derived from hierarchical tables | [Original repository](https://github.com/microsoft/HiTab). The dataset is distributed under the [Computational Use of Data Agreement, version 1.0](https://github.com/microsoft/HiTab/blob/main/LICENSE). |
+| HotpotQA | Multi-hop questions and supporting text | [Official dataset website](https://hotpotqa.github.io/). The dataset is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). |
 | LaMP | Personalized citation identification, movie tagging, product rating, news headline generation, scholarly title generation, and tweet paraphrasing | [Official benchmark](https://lamp-benchmark.github.io/) and [download page](https://lamp-benchmark.github.io/download). The project instructs users to follow the licenses of the underlying datasets. |
-| MultiHiertt | Numerical reasoning questions over financial-report tables and text | [Original repository](https://github.com/psunlpgroup/MultiHiertt). The repository provides an [MIT license notice](https://github.com/psunlpgroup/MultiHiertt/blob/main/LICENSE), copyright 2022 Penn State NLP Group. A copy is included in [licenses/MultiHiertt-LICENSE.txt](licenses/MultiHiertt-LICENSE.txt). |
+| MultiHiertt | Numerical reasoning questions over financial-report tables and text | [Original repository](https://github.com/psunlpgroup/MultiHiertt). The repository provides an [MIT license notice](https://github.com/psunlpgroup/MultiHiertt/blob/main/LICENSE), copyright 2022 Penn State NLP Group. |
 
 ## Download sources and versions
 
