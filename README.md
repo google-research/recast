@@ -35,7 +35,11 @@ configs/
   sft_qwen3.5-9b.yaml                      LLaMA-Factory SFT config
   multibench_trajectory_agent_loop.yaml    verl agent-loop config
 scripts/
-  setup_data_paths.py                      one-time data path setup (run after cloning)
+  download_data.py                         download checksum-pinned benchmark inputs
+  prepare_data.py                          reconstruct selected inputs and assemble data
+  benchmark_sources.py                     source adapters for the downloaded benchmarks
+  regenerate_sft.py                        generate new SFT conversations locally
+  setup_data_paths.py                      data path setup after preparation
   train_sft.sh                             stage 1: SFT
   train_grpo.sh                            stage 2: GRPO
   serve_embeddings.sh                      BGE-M3 server for semantic retrieval
@@ -47,7 +51,37 @@ data/                               training data (see Data)
 
 ## Data
 
-TODO(Yilun): To be added
+All six benchmarks—DataBench, FinQA, HiTab, HotpotQA, LaMP, and MultiHiertt—are
+prepared locally through the same download and reconstruction workflow. The
+repository contains source IDs, checksums, and split-order recipes. Benchmark
+content and SFT conversations are downloaded, reconstructed, generated, or imported
+locally and are excluded from Git.
+
+| Local output | Contents |
+|---|---|
+| `data/sft/compact_direct_full_sixbench_code_only_train.jsonl` | 3,368 SFT trajectories after assembly |
+| `data/sft/compact_direct_full_sixbench_code_only_internal_eval.jsonl` | 306 internal-evaluation trajectories after assembly |
+| `data/sft/dataset_info.json` | LLaMA-Factory dataset registration |
+| `data/grpo/train.parquet` | 608 GRPO examples |
+| `data/grpo/validation.parquet` | 300 validation examples |
+| `data/test/test_600.questions.jsonl` | 600 test questions, 100 per benchmark family |
+| `data/sources/databench/data/` | Downloaded DataBench sample tables and question files |
+
+Start by reconstructing the GRPO/test inputs and the questions needed for SFT:
+
+```bash
+pip install -r scripts/requirements-data.txt
+python scripts/download_data.py
+python scripts/prepare_data.py
+python scripts/setup_data_paths.py
+```
+
+For SFT, either import locally held original conversations or generate new
+conversations for all six benchmarks using the supplied script, then assemble
+the SFT files. Regeneration preserves the selected question IDs and split assignments,
+but **does not reproduce the original conversations or guarantee the paper's
+results**. See [data/README.md](data/README.md) for both workflows, download size,
+source attribution, and benchmark terms.
 
 ## Requirements
 
@@ -69,7 +103,7 @@ TODO(Yilun): To be added
 ## Setup
 
 ```bash
-# 1. Point file-backed sources at this checkout (rewrites paths inside data/; re-runnable).
+# 1. Prepare data using the Data section above, then localize file-backed paths.
 python scripts/setup_data_paths.py
 
 # 2. SFT environment.
